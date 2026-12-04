@@ -331,7 +331,7 @@ select {
   color: #475569;
 }
 
-#root:not(:empty) ~ .seo-prerender {
+#root:not(:empty) + .seo-prerender {
   display: none;
 }
 

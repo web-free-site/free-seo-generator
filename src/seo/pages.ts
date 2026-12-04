@@ -1,5 +1,27 @@
 import { SITE } from '../site'
 
+export interface SeoFeatureBlock {
+  title: string
+  text: string
+}
+
+export interface SeoTagGuide {
+  title: string
+  text: string
+}
+
+export interface SeoGuideLink {
+  href: string
+  label: string
+  note?: string
+}
+
+export interface SeoGuideSection {
+  heading: string
+  paragraphs?: string[]
+  list?: SeoFeatureBlock[]
+}
+
 export interface SeoPage {
   path: string
   locale: 'en' | 'fr'
@@ -10,6 +32,12 @@ export interface SeoPage {
   paragraphs: string[]
   howTo: string[]
   faq: { q: string; a: string }[]
+  featureBlocks?: SeoFeatureBlock[]
+  tagGuide?: SeoTagGuide[]
+  tips?: string[]
+  privacyNote?: string
+  guideLinks?: SeoGuideLink[]
+  guideSections?: SeoGuideSection[]
   tool?: 'hub' | 'meta' | 'robots' | 'sitemap' | 'schema' | 'hreflang' | 'og' | 'twitter'
 }
 
@@ -28,26 +56,127 @@ export const SEO_PAGES: SeoPage[] = [
   {
     path: '/',
     locale: 'en',
-    title: 'Free SEO Generator — Meta tags, robots.txt, sitemap, schema & hreflang',
+    title: 'Free SEO Generator — Meta Tags, Open Graph & JSON-LD Schema Online',
     description:
       'All-in-one free SEO tag generator: meta tags with SERP preview, robots.txt, XML sitemap from a URL list, JSON-LD schema, and hreflang tags. Client-side, no sign-up.',
-    h1: 'Free SEO Generator — all-in-one tags for search and social',
+    h1: 'Free SEO Generator — Meta Tags, Open Graph & JSON-LD Schema Online',
     keywords: 'free seo generator, meta tag generator, robots.txt generator, xml sitemap, json-ld, hreflang',
     paragraphs: [
-      'Free SEO Generator bundles the markup tasks developers and marketers repeat on every launch: title and description meta tags, Open Graph and Twitter cards, robots.txt, XML sitemaps, Schema.org JSON-LD, and hreflang alternates.',
-      'Each tool has its own focused page so you can bookmark what you need. Everything processes locally in your browser — no API keys and no uploads.',
-      'Use the SERP preview when tuning titles and descriptions, export copy-ready HTML, and download sitemap.xml or robots.txt in one click.',
+      'Free SEO Generator is a free, browser-based toolkit for the technical SEO markup you add when you ship or update a site. Instead of juggling separate tabs and templates, you get focused generators for meta tags, crawler rules, sitemaps, structured data, and multilingual alternates — all on one site with no sign-up.',
+      'The tools are built for developers, site owners, and marketers who want copy-ready output fast. Each generator runs entirely in your browser: your page titles, URLs, FAQ text, and business details stay on your device while you work. There is no paid API and no account wall.',
+      'You can open a dedicated page for the task you need (meta tags with a live SERP preview, robots.txt with AI crawler presets, XML sitemap from a URL list, Schema.org JSON-LD, or hreflang link tags) or start from this hub and jump to the right tool from the cards above.',
+    ],
+    featureBlocks: [
+      {
+        title: 'Meta tag generator with SERP preview',
+        text: 'Create the HTML for title, meta description, canonical URL, robots, keywords, Open Graph, and Twitter/X card tags. A live preview shows how your title and description may look in Google-style results. Character counters help you stay near common length guidelines.',
+      },
+      {
+        title: 'Robots.txt generator',
+        text: 'Build a robots.txt file with presets for AI training crawlers, per–user-agent allow/disallow rules, optional disallow paths, and Sitemap: lines that point search engines to your XML sitemap.',
+      },
+      {
+        title: 'XML sitemap generator',
+        text: 'Paste one HTTPS URL per line for a single hostname and download a valid sitemap.xml. The tool checks host consistency, escapes XML safely, and supports optional changefreq and priority values within the usual sitemap size limits.',
+      },
+      {
+        title: 'JSON-LD schema generator',
+        text: 'Produce Schema.org JSON-LD inside a ready-to-paste script tag. Form fields change by type: LocalBusiness, Organization, WebSite, Article, and FAQPage (question and answer rows).',
+      },
+      {
+        title: 'Hreflang generator',
+        text: 'Generate link rel="alternate" hreflang tags for each language or region version of a page, including x-default for visitors who do not match a targeted locale.',
+      },
+      {
+        title: 'Open Graph and Twitter card pages',
+        text: 'Dedicated routes filter the same meta engine to Open Graph-only or Twitter-only tags when you only need social preview markup.',
+      },
     ],
     howTo: [
-      'Pick a tool from the navigation (meta tags, robots, sitemap, schema, or hreflang).',
-      'Fill in your page details or URL list.',
-      'Copy the generated HTML, XML, or JSON-LD into your site or CMS.',
+      'From the home page, pick a tool card or use the top navigation to open the generator you need (meta tags, robots.txt, XML sitemap, JSON-LD, or hreflang).',
+      'Enter accurate details that match your real page or site — title, description, canonical URL, business address, FAQ pairs, or your URL list. The SERP preview updates as you type on the meta tag tool.',
+      'Review validation messages where shown (for example sitemap host rules or required schema fields) and adjust inputs until the output looks correct.',
+      'Copy the generated HTML, robots.txt, sitemap.xml, JSON-LD script, or hreflang link block using the copy button, or download files where a download action is available.',
+      'Paste the markup into your template, CMS custom head field, or site root file, then publish and verify in your platform’s sharing debugger or structured-data testing tool when you can.',
+    ],
+    tagGuide: [
+      {
+        title: 'Title and meta description',
+        text: 'The title element and meta name="description" help search engines understand the topic of a page and may influence the blue link and snippet shown in results. They should match visible content and each URL should have unique values.',
+      },
+      {
+        title: 'Canonical URL',
+        text: 'link rel="canonical" (or the canonical meta pattern your stack uses) tells search engines which URL is the preferred version when duplicates exist, such as tracking parameters or HTTP versus HTTPS variants.',
+      },
+      {
+        title: 'Open Graph and Twitter/X cards',
+        text: 'Open Graph (og:*) and Twitter card (twitter:*) meta tags control how a URL appears when shared on social platforms and chat apps — headline, summary, and preview image independent of the search snippet.',
+      },
+      {
+        title: 'robots.txt',
+        text: 'A plain-text file at the site root gives polite crawlers hints about which paths they may fetch. It is not a security boundary, but it is the standard place to disallow staging areas and to advertise your sitemap location.',
+      },
+      {
+        title: 'XML sitemap',
+        text: 'An XML sitemap lists URLs you want discovered and can include optional metadata. Search engines may still crawl pages not listed, but a sitemap speeds up discovery for large or newly launched sites.',
+      },
+      {
+        title: 'JSON-LD structured data',
+        text: 'JSON-LD describes entities on the page (an article, business, website, or FAQ) in a script tag. Use types and text that reflect what visitors actually see; FAQPage markup should mirror on-page questions and answers.',
+      },
+      {
+        title: 'Hreflang alternates',
+        text: 'Hreflang link tags map equivalent pages across languages or regions so search engines can show the right URL to the right audience. Each localized URL should reference the others reciprocally, with x-default as a fallback when needed.',
+      },
+    ],
+    tips: [
+      'Write titles and descriptions for people first; avoid stuffing keywords that do not appear on the page.',
+      'Keep one primary canonical URL per piece of content and align it with your HTTPS production domain.',
+      'Use Open Graph images around 1200×630 pixels when possible for sharp large previews on social networks.',
+      'Reference your XML sitemap inside robots.txt with a Sitemap: directive on the same hostname.',
+      'Add FAQPage JSON-LD only when the same questions and answers are visible in the HTML — mismatches can confuse quality checks.',
+      'For multilingual sites, combine hreflang tags in the HTML head with consistent URL pairs across every localized version.',
+      'Re-check output after CMS or theme updates, because plugins sometimes strip or duplicate head tags.',
+    ],
+    privacyNote:
+      'Generators on Free SEO Generator execute locally in your web browser. The text you type and the URLs you paste are used to build output on your device; they are not sent to our servers for processing or storage. If you copy or download a file, that action stays under your control. Like many free sites, this page may load analytics and advertising scripts that follow their own privacy policies; see our Privacy page for details.',
+    guideLinks: [
+      {
+        href: '/how-to-write-a-meta-description',
+        label: 'How to write a meta description',
+        note: 'Step-by-step guidance for snippets that match your page.',
+      },
+      {
+        href: '/how-to-add-json-ld-schema-to-a-page',
+        label: 'How to add JSON-LD schema to a page',
+        note: 'Paste structured data safely and keep it aligned with visible content.',
+      },
+      {
+        href: 'https://web-free.site/',
+        label: 'web-free.site',
+        note: 'Browse more free browser-based utilities from the same network.',
+      },
     ],
     faq: [
-      ...sharedFaq,
       {
-        q: 'Which open-source projects power this site?',
-        a: 'MetaCraft, OpenRobots, Local Schema Generator, browser-sitemap-generator, and vite-react-hreflang-generator (all MIT). See About for links.',
+        q: 'Is Free SEO Generator really free?',
+        a: 'Yes. There is no subscription, no credit card, and no sign-up. All generators run in your browser at no charge.',
+      },
+      {
+        q: 'Do you store my URLs, meta tags, or business details?',
+        a: 'No. Input stays on your device while the tool runs. We do not receive your page content to build the output unless you choose to share it elsewhere yourself.',
+      },
+      {
+        q: 'What files and tags can I create with this site?',
+        a: 'You can generate HTML meta tags (including Open Graph and Twitter cards), a robots.txt file, an XML sitemap from a URL list, JSON-LD for several Schema.org types, and hreflang alternate link tags.',
+      },
+      {
+        q: 'Does the tool need an internet connection after the page loads?',
+        a: 'The generators themselves work client-side once the app is loaded. You need a connection to open the site and any third-party scripts on the page, but your SEO data is not uploaded for conversion.',
+      },
+      {
+        q: 'How do I add the generated meta tags or JSON-LD to my website?',
+        a: 'Paste meta and link tags into the head section of your HTML template or CMS “custom head” field. Paste JSON-LD as a script tag of type application/ld+json, usually in the head or before the closing body tag. Our on-site guides walk through meta descriptions and JSON-LD in more detail.',
       },
     ],
     tool: 'hub',
