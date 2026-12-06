@@ -2,7 +2,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { HOST, pages } from './seo-paths.mjs'
 
-const GUIDE_PATHS = ["/how-to-write-a-meta-description", "/how-to-add-json-ld-schema-to-a-page"]
+const GUIDE_PATHS = [
+  '/how-to-write-a-meta-description',
+  '/how-to-add-json-ld-schema-to-a-page',
+  '/how-to-write-a-meta-description-that-gets-clicks',
+  '/how-to-add-open-graph-tags-for-social-sharing',
+]
 const paths = [...pages.map((p) => p.path), ...GUIDE_PATHS]
 
 const urls = paths

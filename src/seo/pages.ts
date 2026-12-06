@@ -147,6 +147,16 @@ export const SEO_PAGES: SeoPage[] = [
         note: 'Step-by-step guidance for snippets that match your page.',
       },
       {
+        href: '/how-to-write-a-meta-description-that-gets-clicks',
+        label: 'How to write a meta description that gets clicks',
+        note: 'Length limits, examples, and SERP preview tips.',
+      },
+      {
+        href: '/how-to-add-open-graph-tags-for-social-sharing',
+        label: 'How to add Open Graph tags for social sharing',
+        note: 'Rich previews for WhatsApp, Facebook, and LinkedIn.',
+      },
+      {
         href: '/how-to-add-json-ld-schema-to-a-page',
         label: 'How to add JSON-LD schema to a page',
         note: 'Paste structured data safely and keep it aligned with visible content.',
